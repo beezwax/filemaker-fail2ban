@@ -1,13 +1,15 @@
 ## filemaker-fail2ban
 #### Fail2ban rules for FileMaker Server
 
-These files files can be added to a fail2ban installment so that the relevant FileMaker Server logs will be included.
+These files files can be added to a fail2ban install so that the relevant FileMaker Server logs will be included.
 
 To install the fail2ban core files, you can use the source at fail2ban.org, or a Mac OS package manager like MacPorts or Homebrew.
 
-#### Installation
+FMS on Ubuntu can also be used, but this document does not cover that.
 
-For MacPorts, the install looks like this:
+#### Installation (macOS MacPorts)
+
+For MacPorts (similarly for Homebrew), the install looks like this:
 
 `sudo port install fail2ban`
 
@@ -41,9 +43,24 @@ To install from  source, the process is along these lines:
 ```
 * load the launchctl .plist: `sudo launchctl load -w /Library/LaunchDaemons/org.fail2ban.plist`
 
+---
+
+#### Installation (macOS using source)
+
+You can also install directly from the fail2ban Github repo.
+
+You will first need to install Python. Two options are:
+* use the older version supplied by the XCode Command Line Tools
+* download installer from https://www.python.org/downloads/macos/
+
+Then use `git` or download in your local browser a copy of fail2ban: https://github.com/fail2ban/fail2ban
+
+And follow the directions above for configuration.
+ 
+
 #### Configuration
 
-Since fail2ban version 0.9x, paths can no longer containg spaces.
+Since fail2ban version 0.9x, paths can no longer contain spaces.
 
 To work around this, run the following command:
 ```
